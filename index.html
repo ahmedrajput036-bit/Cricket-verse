@@ -91,6 +91,43 @@ footer strong{color:var(--gold)}
  .hero{padding:48px 5%}
  section{padding:28px 5%}
 }
+  .leagues {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px !important;
+}
+
+.league-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px;
+  background: #101914;
+  border: 1px solid #b99a42;
+  border-radius: 14px;
+  color: white;
+  min-height: 75px;
+}
+
+.round-logo {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d9b84e, #8c7025);
+  color: #07100b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  border: 3px solid #c9f542;
+}
+
+.league-item b {
+  font-size: 14px;
+  line-height: 1.5;
+}
 </style>
 </head>
 <body>
