@@ -1,44 +1,214 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket-Verse</title>
+<title>Cricket Verse | Beyond The Boundary</title>
 <style>
-body{margin:0;background:#101827;color:white;font-family:Arial}
-header{background:#087f5b;padding:25px;text-align:center}
-h1{margin:0;font-size:32px}
-nav{background:#172438;padding:15px;text-align:center}
-nav a{color:white;margin:10px;text-decoration:none}
-.container{padding:20px}
-.card{background:#1e2d42;padding:20px;border-radius:12px;margin:15px 0}
-h2{color:#20d99a}
+:root {
+  --bg:#080c0a;
+  --card:#111a15;
+  --gold:#e8c36a;
+  --green:#b7f34b;
+  --text:#f5f5ed;
+  --muted:#9ca99f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+  background:#0c130f;border-bottom:1px solid #263329;
+  padding:17px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo span{color:var(--green)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.lang{
+  background:var(--green);border:0;padding:9px 13px;
+  border-radius:7px;font-weight:bold;cursor:pointer;
+}
+.hero{
+  padding:65px 6%;text-align:center;
+  background:radial-gradient(ellipse at center,#253b27 0%,#101a13 45%,#080c0a 100%);
+}
+.tag{color:var(--green);letter-spacing:4px;font-size:12px}
+.hero h1{font-size:clamp(36px,7vw,65px);margin:15px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#bdc9be;max-width:550px;margin:auto}
+.btn{
+  display:inline-block;margin-top:25px;background:var(--green);
+  color:#10150e;padding:12px 23px;border-radius:7px;
+  font-weight:bold;text-decoration:none;
+}
+section{padding:38px 6%}
+.heading{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:20px;gap:10px;
+}
+.heading h2{font-size:23px}
+.heading span{color:var(--gold);font-size:12px}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  background:var(--card);border:1px solid #27372b;
+  border-radius:12px;padding:20px;
+}
+.live{color:var(--green);font-size:12px;font-weight:bold}
+.match{margin-top:13px;display:flex;justify-content:space-between;
+align-items:center;gap:8px}
+.team{font-size:18px;font-weight:bold}
+.score{color:var(--gold);font-size:14px}
+.muted{color:var(--muted);font-size:12px;margin-top:9px}
+.leagues{display:flex;gap:12px;flex-wrap:wrap}
+.league{
+  flex:1;min-width:130px;text-align:center;padding:23px 10px;
+  background:var(--card);border:1px solid #304133;
+  border-radius:10px;font-weight:bold;color:var(--gold);
+}
+.news-card h3{margin:12px 0 7px;font-size:17px}
+.news-card p{color:var(--muted);font-size:13px}
+.news-label{color:var(--green);font-size:11px}
+.schedule{display:flex;justify-content:space-between;gap:10px;
+border-bottom:1px solid #273329;padding:15px 4px}
+footer{
+  text-align:center;padding:30px 15px;background:#0c130f;
+  border-top:1px solid #273329;color:var(--muted);font-size:13px;
+}
+footer strong{color:var(--gold)}
+[dir="rtl"]{text-align:right}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center;gap:12px}
+ .hero{padding:48px 5%}
+ section{padding:28px 5%}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🏏 CRICKET-VERSE</h1>
-<p>Your World of Cricket</p>
+  <div class="logo">CRICKET <span>VERSE</span></div>
+  <nav>
+    <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+    <a href="#scores" data-en="Scores" data-ur="اسکور">Scores</a>
+    <a href="#news" data-en="News" data-ur="خبریں">News</a>
+    <a href="#leagues" data-en="Leagues" data-ur="لیگز">Leagues</a>
+    <a href="#schedule" data-en="Schedule" data-ur="شیڈول">Schedule</a>
+  </nav>
+  <button class="lang" onclick="toggleLang()">اردو / EN</button>
 </header>
-<nav>
-<a href="#">Home</a>
-<a href="#">Live Scores</a>
-<a href="#">News</a>
-<a href="#">Teams</a>
-</nav>
-<div class="container">
-<div class="card">
-<h2>Welcome to Cricket-Verse</h2>
-<p>All Cricket Updates in One Place.</p>
+
+<main>
+<div class="hero" id="home">
+  <div class="tag">THE WORLD OF CRICKET</div>
+  <h1>BEYOND THE <span>BOUNDARY</span></h1>
+  <p data-en="Your ultimate destination for cricket scores, breaking news, match updates and everything cricket."
+     data-ur="کرکٹ اسکور، تازہ ترین خبریں اور ہر کرکٹ اپڈیٹ کے لیے آپ کی اپنی ویب سائٹ۔">
+    Your ultimate destination for cricket scores, breaking news, match updates and everything cricket.
+  </p>
+  <a class="btn" href="#scores" data-en="EXPLORE CRICKET" data-ur="کرکٹ دیکھیں">EXPLORE CRICKET</a>
 </div>
-<div class="card">
-<h2>🔥 Latest Cricket News</h2>
-<p>Stay tuned for the latest cricket updates.</p>
-</div>
-<div class="card">
-<h2>🏆 Cricket World</h2>
-<p>Pakistan | India | PSL | IPL | BBL</p>
-</div>
-</div>
+
+<section id="scores">
+  <div class="heading">
+    <h2 data-en="Live & Recent Scores" data-ur="لائیو اور حالیہ اسکور">Live & Recent Scores</h2>
+    <span>● MATCH CENTER</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <span class="live">● SCORE DEMO</span>
+      <div class="match"><span class="team">PAK 🇵🇰</span><span class="score">--/--</span></div>
+      <div class="match"><span class="team">IND 🇮🇳</span><span class="score">--/--</span></div>
+      <p class="muted">Score awaiting live data connection</p>
+    </div>
+    <div class="card">
+      <span class="live">● MATCH CENTER</span>
+      <div class="match"><span class="team">AUS 🇦🇺</span><span class="score">--/--</span></div>
+      <div class="match"><span class="team">ENG 🏴</span><span class="score">--/--</span></div>
+      <p class="muted">Score awaiting live data connection</p>
+    </div>
+  </div>
+</section>
+
+<section id="leagues">
+  <div class="heading">
+    <h2 data-en="Explore Leagues" data-ur="کرکٹ لیگز">Explore Leagues</h2>
+    <span>WORLD CRICKET</span>
+  </div>
+  <div class="leagues">
+    <div class="league">🏆 PSL</div>
+    <div class="league">🏆 IPL</div>
+    <div class="league">🏆 BBL</div>
+    <div class="league">🏆 CPL</div>
+    <div class="league">🏆 ICC</div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="heading">
+    <h2 data-en="Latest Cricket News" data-ur="تازہ ترین کرکٹ خبریں">Latest Cricket News</h2>
+    <span>CRICKET UPDATES</span>
+  </div>
+  <div class="cards">
+    <article class="card news-card">
+      <div class="news-label">PAKISTAN CRICKET</div>
+      <h3 data-en="Pakistan Cricket Updates" data-ur="پاکستان کرکٹ اپڈیٹس">Pakistan Cricket Updates</h3>
+      <p data-en="Latest team news, player updates and match reports."
+         data-ur="پاکستانی ٹیم کی خبریں، کھلاڑیوں کی اپڈیٹس اور میچ رپورٹس۔">Latest team news, player updates and match reports.</p>
+    </article>
+    <article class="card news-card">
+      <div class="news-label">WORLD CRICKET</div>
+      <h3 data-en="International Cricket" data-ur="انٹرنیشنل کرکٹ">International Cricket</h3>
+      <p data-en="Follow international cricket events and tournament updates."
+         data-ur="انٹرنیشنل کرکٹ اور ٹورنامنٹس کی خبریں۔">Follow international cricket events and tournament updates.</p>
+    </article>
+    <article class="card news-card">
+      <div class="news-label">T20 LEAGUES</div>
+      <h3 data-en="T20 League Updates" data-ur="ٹی ٹوئنٹی لیگز">T20 League Updates</h3>
+      <p data-en="Stay informed about PSL, IPL, BBL and more."
+         data-ur="پی ایس ایل، آئی پی ایل، بی بی ایل اور دیگر لیگز کی اپڈیٹس۔">Stay informed about PSL, IPL, BBL and more.</p>
+    </article>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="heading">
+    <h2 data-en="Upcoming Matches" data-ur="آنے والے میچز">Upcoming Matches</h2>
+    <span>MATCH SCHEDULE</span>
+  </div>
+  <div class="card">
+    <div class="schedule"><strong>PAK 🇵🇰 vs IND 🇮🇳</strong><span class="muted">Schedule TBA</span></div>
+    <div class="schedule"><strong>AUS 🇦🇺 vs ENG 🏴</strong><span class="muted">Schedule TBA</span></div>
+    <p class="muted">Fixtures will be updated when a reliable schedule source is connected.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>CRICKET VERSE</strong>
+  <p>Beyond The Boundary | ہر گیند کی خبر</p>
+  <p>© 2026 Cricket Verse. All Rights Reserved.</p>
+</footer>
+
+<script>
+let urdu = false;
+function toggleLang(){
+  urdu = !urdu;
+  document.documentElement.lang = urdu ? "ur" : "en";
+  document.documentElement.dir = urdu ? "rtl" : "ltr";
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    el.textContent = urdu ? el.dataset.ur : el.dataset.en;
+  });
+}
+</script>
 </body>
 </html>
